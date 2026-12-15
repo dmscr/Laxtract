@@ -22,3 +22,6 @@
     },
     "default_title": "Toggle Laxtract Inspector (Alt+Shift+X)"
   },
+  "background": {
+    "service_worker": "background.js"
+  },
