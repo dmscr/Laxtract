@@ -18,3 +18,4 @@ chrome.action.onClicked.addListener(async (tab) => {
     // Activate immediately after injection
     await chrome.tabs.sendMessage(tab.id, { action: "TOGGLE_LAXTRACT" });
   }
+});
