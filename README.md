@@ -1,6 +1,6 @@
 # Laxtract
 
-<img width="1024" height="1024" alt="image" src="https://github.com/user-attachments/assets/70d2006e-b6f0-414c-a371-b19786907ec7" />
+<img width="128" height="128" alt="image" src="https://github.com/user-attachments/assets/70d2006e-b6f0-414c-a371-b19786907ec7" />
 
 
 ![Manifest V3](https://img.shields.io/badge/Manifest-V3-blue)
