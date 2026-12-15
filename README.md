@@ -1,38 +1,17 @@
 # Laxtract
 
-<img width="256" height="256" alt="image" src="https://github.com/user-attachments/assets/70d2006e-b6f0-414c-a371-b19786907ec7" />
-
-
-![Manifest V3](https://img.shields.io/badge/Manifest-V3-blue)
-![License](https://img.shields.io/badge/License-MIT-green)
-![Size](https://img.shields.io/badge/Size-Tiny-lightgrey)
-
-
-Turn any live UI element on a webpage into a clean, token-efficient Markdown prompt for your AI coding assistant—with a single click.
-
-Instead of copying messy HTML, digging through computed DevTools styles, or losing context when an element breaks inside a flex or grid container, **Laxtract** extracts only what matters and copies a ready-to-paste prompt straight to your clipboard.
+**DOM-to-Prompt Context Extractor** for Chrome. Click any live element on a webpage to extract pruned HTML, non-default computed CSS, and parent flex/grid/positioning rules as a compact, token-efficient Markdown prompt—copied straight to your clipboard for AI coding assistants.
 
 ---
 
-## Key Features
+## Why Laxtract?
 
-* **Point-and-Click Live Inspector:** Toggle inspector mode anytime with the toolbar icon or **`Alt + Shift + X`**. Hover over any element to preview its green highlight box, short selector (`tag#id.class`), and live pixel dimensions (`width×height`). Click to extract and copy, or press **`Esc`** to cancel.
-* **Smart HTML Pruning for Token Savings:** Automatically removes `<script>`, `<style>`, `<noscript>`, and `<template>` tags, collapses `<svg>` internals to `[...]`, replaces `data:` image strings with `[base64-image]`, keeps useful attributes (`id`, `class`, `href`, `src`, `type`, `placeholder`, `role`, `disabled`, `checked`), and caps nesting depth to avoid dumping giant subtrees.
-* **Non-Default Computed CSS Extraction:** Compares the selected element's `getComputedStyle` values against a clean reference element of the same tag inside a hidden `<iframe>`—stripping inherited/default browser styles and redundant `none`, `auto`, or `0px` declarations so you only send active styling rules.
-* **Parent Layout Context:** Inspects up to three ancestor levels—always including the immediate parent plus `flex`, `grid`, or positioned (`relative`, `absolute`, `fixed`, `sticky`) containers—giving your LLM visibility into parent constraints that cause clipping, overflow, or alignment bugs.
-* **Instant Clipboard Copy & Token Estimate:** Formats the element, dimensions, viewport size, pruned HTML, target CSS, and parent layout CSS into structured Markdown, copies it to your clipboard (with a `document.execCommand("copy")` fallback), and shows a toast with an approximate token count (`Math.ceil(charCount / 4)`).
-* **Zero Background Overhead:** Built on Manifest V3 using `activeTab` and `scripting`, injecting `content.js` and `content.css` only when you activate Laxtract on a tab.
+Copying raw HTML and full DevTools style panels into an LLM wastes context window tokens on framework noise, inline `<svg>` paths, and browser defaults. Laxtract is built specifically for debugging layout and styling issues with LLMs:
 
----
-
-## What Gets Extracted
-
-Every click copies a structured Markdown bundle containing:
-
-1. **Element & Viewport Metadata:** Target selector, rendered pixel size (`width × height`), and current browser viewport size (`width × height`).
-2. **Pruned HTML:** Clean, indented HTML structure with noisy attributes and heavy assets stripped out.
-3. **Computed CSS (Non-Default):** Layout, sizing, spacing, typography, color, border, and visual properties that differ from clean tag defaults.
-4. **Parent Layout Context:** Relevant flex, grid, positioning, and sizing rules from surrounding containers.
+* **Token-lean HTML pruning:** Strips `<script>`, `<style>`, `<noscript>`, and `<template>` tags, collapses `<svg>` internals to `[...]`, replaces `data:` image URIs with `[base64-image]`, keeps high-signal attributes (`id`, `class`, `href`, `src`, `type`, `placeholder`, `role`, `disabled`, `checked`), and caps traversal depth.
+* **Diff-based computed CSS:** Compares `getComputedStyle` against a clean element of the same tag inside a hidden `<iframe>` so default browser values and redundant `none`/`auto`/`0px` rules are filtered out.
+* **Parent layout context:** Captures up to three ancestor levels—always including the immediate parent plus flex, grid, or positioned containers—so layout bugs caused by parent constraints are visible to the model.
+* **On-demand injection:** Uses `activeTab` and `scripting` in Manifest V3 to inject `content.js` and `content.css` only when triggered, leaving untouched tabs alone.
 
 ---
 
@@ -50,27 +29,26 @@ laxtract/
 
 ---
 
-## Getting Started
+## Installation (Unpacked)
 
-1. Save `manifest.json`, `background.js`, `content.js`, `content.css`, and `icon.png` in a folder named `laxtract/`.
-2. Open Chrome and navigate to `chrome://extensions/`.
-3. Turn on **Developer mode** in the top-right corner.
+1. Place `manifest.json`, `background.js`, `content.js`, `content.css`, and `icon.png` inside a `laxtract/` directory.
+2. Open Chrome and go to `chrome://extensions/`.
+3. Enable **Developer mode** (top-right toggle).
 4. Click **Load unpacked** and select the `laxtract/` folder.
 
 ---
 
-## How to Use It with Your AI Assistant
+## Usage
 
-1. Open the page you are debugging or styling (works on standard `http://` and `https://` pages; restricted on internal browser pages like `chrome://` or `edge://`).
-2. Click the **Laxtract** icon (`LX`) in your toolbar or press **`Alt + Shift + X`**.
-3. Hover over the element you want to fix or restyle and **click** it.
-4. Watch for the bottom-right confirmation toast showing your selector and estimated token count.
-5. Paste (`Ctrl + V` / `Cmd + V`) into Claude, ChatGPT, Gemini, or your editor chat and ask your question—for example:
-   > *"Why is this submit button wrapping onto two lines inside this flex footer at 390px width?"*
+1. Navigate to the target page (`http://` or `https://`; Chrome blocks extension scripts on `chrome://` and `edge://` pages).
+2. Click the **Laxtract** toolbar icon or press **`Alt + Shift + X`**.
+3. Move your cursor to highlight elements with the overlay and selector/size badge.
+4. **Click** the target element to copy the formatted Markdown prompt to your clipboard (with a `document.execCommand("copy")` fallback if `navigator.clipboard.writeText` is unavailable). Press **`Esc`** to exit without copying.
+5. Paste (`Ctrl + V` / `Cmd + V`) into your LLM chat alongside your prompt.
 
 ---
 
-## Example Copied Prompt
+## Example Output
 
 ```markdown
 ### UI Element Context (Extracted via Laxtract)
@@ -111,9 +89,11 @@ div.card-footer.actions {
   width: 320px;
 }
 ```
+```
 
 ---
 
-## Permissions & Privacy
+## Permissions & Notes
 
-* **`activeTab` & `scripting`:** Used strictly when you trigger Laxtract to inject the hover highlighter and DOM extractor into the active tab. Nothing is extracted or copied unless you click an element while inspector mode is active.
+* **`activeTab` & `scripting`:** Required to inject the inspector overlay and extraction script into the active tab on demand.
+* **Token estimate:** The toast notification estimates tokens at roughly `Math.ceil(charCount / 4)` for quick reference.
