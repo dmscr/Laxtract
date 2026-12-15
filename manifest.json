@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "Laxtract",
+  "version": "1.0.0",
+  "description": "Click any DOM element to extract pruned HTML, meaningful computed CSS, and parent flex/grid context as an LLM-ready Markdown prompt.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
