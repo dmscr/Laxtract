@@ -1,5 +1,13 @@
 # Laxtract
 
+<img width="256" height="256" alt="icon" src="https://github.com/user-attachments/assets/bc6e6539-340a-4ea6-9023-d331bf94cdec" />
+
+
+![Manifest V3](https://img.shields.io/badge/Manifest-V3-blue)
+![License](https://img.shields.io/badge/License-MIT-green)
+![Size](https://img.shields.io/badge/Size-Tiny-lightgrey)
+
+
 **DOM-to-Prompt Context Extractor** for Chrome. Click any live element on a webpage to extract pruned HTML, non-default computed CSS, and parent flex/grid/positioning rules as a compact, token-efficient Markdown prompt—copied straight to your clipboard for AI coding assistants.
 
 ---
